@@ -44,7 +44,11 @@
 
         /* 活動首圖 */
         .hero-section {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
             height: 45vh;
+            min-height: 320px;
             background: linear-gradient(rgba(26, 43, 72, 0.55), rgba(26, 43, 72, 0.55)), url('images/LINE_ALBUM_20260314兒童學習遊戲時間_260408_1.jpg') center/cover;
             display: flex;
             align-items: center;
@@ -53,11 +57,71 @@
             text-align: center;
         }
 
+        .hero-photo-grid {
+            display: none;
+        }
+
+        @media (min-width: 992px) {
+            .hero-section {
+                height: clamp(390px, 27vw, 520px);
+                min-height: 390px;
+                align-items: flex-end;
+                padding: 0 0 6.75rem;
+                background: #1a2b48;
+            }
+
+            .hero-photo-grid {
+                position: absolute;
+                z-index: 0;
+                inset: 0;
+                display: grid;
+                grid-template-columns: 1.3fr 1fr 1fr;
+                gap: 5px;
+                background: #fff;
+            }
+
+            .hero-photo-grid::after {
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(180deg, rgba(12, 25, 44, 0.04) 20%, rgba(12, 25, 44, 0.76) 100%);
+                content: "";
+            }
+
+            .hero-photo-grid img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .hero-photo-grid img:nth-child(1) {
+                object-position: 55% 32%;
+            }
+
+            .hero-photo-grid img:nth-child(2) {
+                object-position: 50% 36%;
+            }
+
+            .hero-photo-grid img:nth-child(3) {
+                object-position: 50% 28%;
+            }
+
+            .hero-section > .container {
+                position: relative;
+                z-index: 1;
+            }
+        }
+
         /* 懸浮資訊列 */
         .info-bar-floating {
             margin-top: -60px;
             position: relative;
             z-index: 10;
+        }
+
+        @media (min-width: 992px) {
+            .info-bar-floating {
+                margin-top: -48px;
+            }
         }
 
         .info-card {
@@ -81,6 +145,29 @@
             height: 100%;
             display: flex;
             flex-direction: column;
+        }
+
+        .course-character {
+            position: absolute;
+            z-index: 2;
+            top: 8px;
+            right: 12px;
+            display: grid;
+            width: 46px;
+            height: 46px;
+            place-items: center;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #fff9df, #f3dcff);
+            box-shadow: 0 6px 14px rgba(84, 70, 130, 0.14);
+            font-size: 1.55rem;
+            transform: rotate(4deg);
+        }
+
+        .course-card:nth-of-type(2n) .course-character {
+            right: auto;
+            left: 12px;
+            transform: rotate(-4deg);
         }
 
         .course-card::before {
@@ -116,7 +203,6 @@
         .bg-clay::before          { background-image: url('images/clay.jpg'); }
         .bg-craft::before         { background-image: url('images/craft.jpg'); }
         .bg-art::before           { background-image: url('images/art.jpg'); }
-        .bg-cooking::before       { background-image: url('images/860E0DB1-6A5F-4B83-B7CF-5C023681A8B9.jpg'); }
 
         .talent-icon {
             font-size: 2.5rem;
@@ -263,7 +349,7 @@
                 <a href="index.html" class="nav-link me-4 text-secondary">
                     <i class="bi bi-house-door me-1"></i> 返回主頁
                 </a>
-                <a href="https://forms.gle/4W9zdGFqxTVGgcZK9" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSegjD1WVt3RpLtzt93T2SW9-26n-6y4hmDowXSgEy2sXGsqSg/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-primary rounded-pill px-4 shadow-sm">
                     立即報名
                 </a>
             </div>
@@ -272,6 +358,11 @@
 
     <!-- 活動 Hero -->
     <header class="hero-section">
+        <div class="hero-photo-grid" aria-hidden="true">
+            <img src="images/spring-kids-activity-1.png" alt="">
+            <img src="images/spring-kids-activity-2.png" alt="">
+            <img src="images/spring-kids-cooking-activity.png" alt="">
+        </div>
         <div class="container" data-aos="zoom-out">
             <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold mb-2">免學費・教會為社區舉辦</span>
             <h1 class="display-3 fw-bold mb-2">彩虹兒童營・學習營</h1>
@@ -288,7 +379,7 @@
                         <div class="col-md-3 border-end border-sm-none">
                             <i class="bi bi-calendar-check fs-2 text-warning mb-2 d-block"></i>
                             <span class="text-muted small">上課週次（共12週）</span>
-                            <div class="fw-bold text-dark fs-5">09/05 ～ 12/12</div>
+                            <div class="fw-bold text-dark fs-5">03/06 ～ 06/05</div>
                         </div>
                         <div class="col-md-3 border-end border-sm-none">
                             <i class="bi bi-clock fs-2 text-primary mb-2 d-block"></i>
@@ -298,7 +389,7 @@
                         <div class="col-md-3 border-end border-sm-none">
                             <i class="bi bi-award fs-2 text-danger mb-2 d-block"></i>
                             <span class="text-muted small">成果發表會（必要參加）</span>
-                            <div class="fw-bold text-dark fs-5">12/13 (日) 09:30 AM</div>
+                            <div class="fw-bold text-dark fs-5">06/06 (日) 09:30 AM</div>
                         </div>
                         <div class="col-md-3 text-center">
                             <i class="bi bi-geo-alt fs-2 text-success mb-2 d-block"></i>
@@ -319,14 +410,15 @@
     <section class="py-5 mt-4 bg-light">
         <div class="container">
             <div class="text-center mb-5" data-aos="fade-up">
-                <h2 class="fw-bold" style="color: var(--primary-navy);">2026 秋季彩虹兒童營 課程一覽</h2>
-                <p class="text-muted">免學費！僅需自購書籍或材料費，開學後仍可報名</p>
+                <h2 class="fw-bold" style="color: var(--primary-navy);">2027 春季彩虹兒童學習營 課程一覽</h2>
+                <p class="text-muted">免學費！每班收服務成本 $800 元及 $1000 元保證金，開學後仍可報名</p>
             </div>
 
             <div class="row g-4">
                 <!-- 1. 情境美語班 -->
                 <div class="col-md-4" data-aos="fade-up">
                     <div class="card course-card bg-english-fun p-4 shadow-sm text-center">
+                        <span class="course-character" aria-hidden="true">🧒</span>
                         <span class="talent-icon">🗣️</span>
                         <h4 class="fw-bold">情境美語班</h4>
                         <p class="small text-muted">在歡唱、故事、舞蹈、戲劇的情境中快樂學美語。</p>
@@ -334,7 +426,7 @@
                             <hr>
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="badge bg-light text-dark border">幼稚園大班 ～ 小二</span>
-                                <span class="price-tag">$500 <small class="text-muted fs-6">(書籍費)</small></span>
+                                <span class="price-tag">免學費</span>
                             </div>
                         </div>
                     </div>
@@ -343,6 +435,7 @@
                 <!-- 2. 英文進階班 -->
                 <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
                     <div class="card course-card bg-english-pro p-4 shadow-sm text-center">
+                        <span class="course-character" aria-hidden="true">👧</span>
                         <span class="talent-icon">📖</span>
                         <h4 class="fw-bold">英文進階班</h4>
                         <p class="small text-muted">採自然發音法，以閱讀、朗讀故事無痛習得文法。</p>
@@ -350,7 +443,7 @@
                             <hr>
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="badge bg-light text-dark border">小三 ～ 小六</span>
-                                <span class="price-tag">$500 <small class="text-muted fs-6">(書籍費)</small></span>
+                                <span class="price-tag">免學費</span>
                             </div>
                         </div>
                     </div>
@@ -359,14 +452,15 @@
                 <!-- 3. 英文輔導班 -->
                 <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
                     <div class="card course-card bg-english-tutor p-4 shadow-sm text-center">
+                        <span class="course-character" aria-hidden="true">🧑‍🎓</span>
                         <span class="talent-icon">🖊️</span>
                         <h4 class="fw-bold">英文輔導班</h4>
                         <p class="small text-muted">透過參考書、評量卷複習學校的英文學習範疇。</p>
                         <div class="mt-auto">
                             <hr>
                             <div class="d-flex justify-content-between align-items-center">
-                                <span class="badge bg-primary text-white">國中一年級</span>
-                                <span class="price-tag">$700 <small class="text-muted fs-6">(書籍+補充)</small></span>
+                                <span class="badge bg-primary text-white">國中一～二年級</span>
+                                <span class="price-tag">免學費</span>
                             </div>
                         </div>
                     </div>
@@ -375,6 +469,7 @@
                 <!-- 4. 作文班 -->
                 <div class="col-md-4" data-aos="fade-up">
                     <div class="card course-card bg-writing p-4 shadow-sm text-center">
+                        <span class="course-character" aria-hidden="true">👦</span>
                         <span class="talent-icon">✍️</span>
                         <h4 class="fw-bold">作文班 <small class="fs-6 text-muted">基礎/進階</small></h4>
                         <p class="small text-muted">從成語學習、造句至短文、長文，採漸進式的系統課程。</p>
@@ -382,23 +477,7 @@
                             <hr>
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="badge bg-light text-dark border">小三 ～ 小六</span>
-                                <span class="price-tag">$600 <small class="text-muted fs-6">(書籍+補充)</small></span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 5. 兒童舞蹈班 -->
-                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-                    <div class="card course-card bg-dance p-4 shadow-sm text-center">
-                        <span class="talent-icon">🩰</span>
-                        <h4 class="fw-bold">兒童舞蹈班</h4>
-                        <p class="small text-muted">在古典悠揚的樂音裡，學習美妙的身體律動。</p>
-                        <div class="mt-auto">
-                            <hr>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="badge bg-light text-dark border">小一 ～ 小六</span>
-                                <span class="price-tag">$400 <small class="text-muted fs-6">(材料費)</small></span>
+                                <span class="price-tag">免學費</span>
                             </div>
                         </div>
                     </div>
@@ -407,6 +486,7 @@
                 <!-- 6. 創意輕質土 -->
                 <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
                     <div class="card course-card bg-clay p-4 shadow-sm text-center">
+                        <span class="course-character" aria-hidden="true">👩‍🎨</span>
                         <span class="talent-icon">🧩</span>
                         <h4 class="fw-bold">創意輕質土</h4>
                         <p class="small text-muted">想用雙手捏出療癒小作品嗎？零基礎也能輕鬆上手！</p>
@@ -414,39 +494,7 @@
                             <hr>
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="badge bg-light text-dark border">小一 ～ 小六</span>
-                                <span class="price-tag">$800 <small class="text-muted fs-6">(材料費)</small></span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 7. 美勞創作班 -->
-                <div class="col-md-4" data-aos="fade-up">
-                    <div class="card course-card bg-craft p-4 shadow-sm text-center">
-                        <span class="talent-icon">✂️</span>
-                        <h4 class="fw-bold">美勞創作班</h4>
-                        <p class="small text-muted">享受動手DIY的樂趣，開發無限的內在創作潛能。<br><small class="text-secondary">※ 自備用具：蠟筆、剪刀</small></p>
-                        <div class="mt-auto">
-                            <hr>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="badge bg-light text-dark border">幼稚園大班 ～ 小六</span>
-                                <span class="price-tag">$600 <small class="text-muted fs-6">(材料費)</small></span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 8. 美術班 -->
-                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-                    <div class="card course-card bg-art p-4 shadow-sm text-center">
-                        <span class="talent-icon">🎨</span>
-                        <h4 class="fw-bold">美術班</h4>
-                        <p class="small text-muted">運用各式媒材結合想像力，創作獨特的作品。<br><small class="text-secondary">※ 自備：粉蠟筆、水彩、調色盤、抹布等</small></p>
-                        <div class="mt-auto">
-                            <hr>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="badge bg-light text-dark border">小三 ～ 小六</span>
-                                <span class="price-tag">$500 <small class="text-muted fs-6">(材料費)</small></span>
+                                <span class="price-tag">免學費</span>
                             </div>
                         </div>
                     </div>
@@ -455,6 +503,7 @@
                 <!-- 9. 兒童美食班 -->
                 <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
                     <div class="card course-card bg-cooking p-4 shadow-sm text-center">
+                        <span class="course-character" aria-hidden="true">👩‍🍳</span>
                         <span class="talent-icon">👨‍🍳</span>
                         <h4 class="fw-bold">兒童美食班</h4>
                         <p class="small text-muted">親手烹調餐點及烘焙點心，體驗小廚師的樂趣。</p>
@@ -462,7 +511,7 @@
                             <hr>
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="badge bg-light text-dark border">小一 ～ 小六</span>
-                                <span class="price-tag">$800 <small class="text-muted fs-6">(材料費)</small></span>
+                                <span class="price-tag">免學費</span>
                             </div>
                         </div>
                     </div>
@@ -528,10 +577,10 @@
                         <h2 class="fw-bold mb-4">📝 營隊報名與參與辦法</h2>
                         <ul class="list-unstyled">
                             <li class="mb-3"><i class="bi bi-check-circle-fill me-2 text-warning"></i>
-                                <strong>上課期間：</strong> 2026/09/05 ～ 12/12 每週六下午 2:00～4:00，共 12 週次。
+                                <strong>上課期間：</strong> 2027/03/06 ～ 06/05 每週六下午 2:00～4:00，共 12 週次。
                             </li>
                             <li class="mb-3"><i class="bi bi-check-circle-fill me-2 text-warning"></i>
-                                <strong>成果發表：</strong> 12/13（日）早上 09:30，成果發表為<strong>必要參加</strong>，未到者不予退保證金。
+                                <strong>成果發表：</strong> 06/06（日）早上 09:30，成果發表為<strong>必要參加</strong>，未到者不予退保證金。
                             </li>
                             <li class="mb-3"><i class="bi bi-check-circle-fill me-2 text-warning"></i>
                                 <strong>保證金規範：</strong> 報名酌收 $1000 元保證金（依規定請假未超過次數且出席成果發表者全額退還）。
@@ -593,7 +642,9 @@
                     <div class="qr-card h-100 d-flex flex-column align-items-center justify-content-center p-4 shadow-sm">
                         <h5 class="fw-bold mb-3" style="color: var(--primary-navy);">兒童學習營 LINE 官方帳號</h5>
                         <div class="qr-wrapper p-3 bg-white mb-3">
-                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://lin.ee/t8CeCF8" alt="QR Code" class="img-fluid" style="width: 160px;">
+                            <a href="https://lin.ee/t8CeCF8" target="_blank" rel="noopener noreferrer" aria-label="掃描或點擊加入兒童學習營 LINE 官方帳號">
+                                <img src="images/kids-camp-registration-qr.png" alt="兒童學習營報名 QR Code" class="img-fluid" style="width: 160px;">
+                            </a>
                         </div>
                         <p class="text-muted small mb-0">掃描上方 QR Code 加入學員家長群組</p>
                     </div>

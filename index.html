@@ -34,58 +34,7 @@
             background-color: var(--bg-light);
             color: var(--text-main);
             overflow-x: hidden;
-            padding-top: 106px;
-        }
-
-        .christmas-ticker {
-            position: fixed;
-            top: 70px;
-            left: 0;
-            z-index: 1030;
-            width: 100%;
-            height: 36px;
-            overflow: hidden;
-            background: linear-gradient(90deg, #3f1d78, #7041a8, #3f1d78);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-            color: #fff;
-            box-shadow: 0 4px 14px rgba(63, 29, 120, 0.16);
-        }
-
-        .christmas-ticker-track {
-            display: flex;
-            width: max-content;
-            align-items: center;
-            height: 100%;
-            animation: christmas-ticker 18s linear infinite;
-        }
-
-        .christmas-ticker a {
-            display: inline-flex;
-            align-items: center;
-            height: 100%;
-            padding-right: 4rem;
-            color: #fff;
-            font-weight: 700;
-            text-decoration: none;
-            white-space: nowrap;
-        }
-
-        .christmas-ticker a i {
-            margin-right: 0.5rem;
-            color: #f4dc78;
-        }
-
-        @keyframes christmas-ticker {
-            from { transform: translateX(100vw); }
-            to { transform: translateX(-100%); }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .christmas-ticker-track {
-                animation: none;
-                width: 100%;
-                justify-content: center;
-            }
+            padding-top: 70px;
         }
 
         .navbar {
@@ -290,50 +239,52 @@
             border-radius: 1.5rem;
         }
 
-        .christmas-modal-header {
+        .camp-modal-header {
             position: relative;
             overflow: hidden;
-            padding: 1.5rem 1.5rem 1.25rem;
-            background: linear-gradient(135deg, #32165f 0%, #7041a8 55%, #b59ad8 100%);
+            padding: 1.35rem 1.5rem 1.15rem;
+            background: linear-gradient(135deg, #5b2d8e 0%, #8a62cb 58%, #f0a15a 130%);
             color: #fff;
         }
 
-        .christmas-modal-header::before,
-        .christmas-modal-header::after {
+        .camp-modal-header::before,
+        .camp-modal-header::after {
             position: absolute;
-            color: rgba(255, 255, 255, 0.35);
-            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 1.5rem;
+        }
+
+        .camp-modal-header::before {
+            top: 0.55rem;
+            right: 4rem;
+            content: "✦";
+        }
+
+        .camp-modal-header::after {
+            bottom: 0.25rem;
+            right: 1.25rem;
             content: "❄";
         }
 
-        .christmas-modal-header::before {
-            top: 0.6rem;
-            right: 3.8rem;
-        }
-
-        .christmas-modal-header::after {
-            bottom: 0.2rem;
-            right: 1.2rem;
-        }
-
-        .christmas-modal-eyebrow {
+        .camp-modal-eyebrow {
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
             margin-bottom: 0.55rem;
             padding: 0.3rem 0.75rem;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.16);
-            color: #f8edaa;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff6c7;
             font-size: 0.8rem;
             font-weight: 700;
         }
 
-        .christmas-modal-title {
+        .camp-modal-title {
             color: #fff;
+            letter-spacing: 0.04em;
         }
 
-        .christmas-modal-time {
+        .camp-modal-time {
             color: #e7dcf5;
             font-weight: 700;
         }
@@ -357,6 +308,7 @@
 
         .weekly-modal-body {
             padding: 1.25rem 1.5rem 1.5rem;
+            background: linear-gradient(180deg, #fff 0%, #fffaf5 100%);
         }
 
         .weekly-activity-link {
@@ -415,40 +367,90 @@
             font-size: 1.1rem;
         }
 
-        .christmas-register-button {
-            display: inline-flex;
+        .camp-register-button {
+            display: grid;
             width: 100%;
+            grid-template-columns: 2.5rem minmax(0, 1fr) 1.5rem;
             align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            padding: 0.85rem 1rem;
+            gap: 0.75rem;
+            padding: 0.8rem 1rem;
             border: 0;
-            border-radius: 0.75rem;
-            background: linear-gradient(135deg, #7041a8, #4c287e);
+            border-radius: 1rem;
+            background: linear-gradient(135deg, #6840a4, #8156bd);
             color: #fff;
-            font-weight: 700;
             text-decoration: none;
+            text-align: left;
             box-shadow: 0 8px 20px rgba(76, 40, 126, 0.22);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .christmas-register-button:hover,
-        .christmas-register-button:focus-visible {
+        .camp-register-button:hover,
+        .camp-register-button:focus-visible {
             color: #fff;
             transform: translateY(-2px);
             box-shadow: 0 12px 24px rgba(76, 40, 126, 0.28);
         }
 
+        .camp-button-icon {
+            display: grid;
+            width: 2.5rem;
+            height: 2.5rem;
+            place-items: center;
+            border-radius: 0.8rem;
+            background: rgba(255, 255, 255, 0.18);
+            font-size: 1.15rem;
+        }
+
+        .camp-button-copy {
+            min-width: 0;
+        }
+
+        .camp-button-title {
+            display: block;
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .camp-button-description {
+            display: block;
+            margin-top: 0.12rem;
+            font-size: 0.82rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .camp-button-arrow {
+            text-align: center;
+            font-size: 1.15rem;
+        }
+
+        .camp-register-button-secondary {
+            background: #fff;
+            color: #4c287e;
+            border: 2px solid #9d7bd2;
+            box-shadow: 0 8px 18px rgba(76, 40, 126, 0.08);
+        }
+
+        .camp-register-button-secondary:hover,
+        .camp-register-button-secondary:focus-visible {
+            color: #4c287e;
+            box-shadow: 0 8px 16px rgba(76, 40, 126, 0.12);
+        }
+
+        .camp-register-button-secondary .camp-button-icon {
+            background: #f0e8fb;
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .weekly-activity-link,
-            .christmas-register-button {
+            .camp-register-button {
                 transition: none;
             }
 
             .weekly-activity-link:hover,
             .weekly-activity-link:focus-visible,
-            .christmas-register-button:hover,
-            .christmas-register-button:focus-visible {
+            .camp-register-button:hover,
+            .camp-register-button:focus-visible {
                 transform: none;
             }
         }
@@ -510,15 +512,6 @@
         </div>
     </nav>
 
-    <div class="christmas-ticker" aria-label="聖誕聚會公告">
-        <div class="christmas-ticker-track">
-            <a href="https://forms.gle/pd79qzQzrhuMbFoN6" target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-stars" aria-hidden="true"></i>
-                12/20(日)青年教會丨聖誕歡樂聚會，歡迎立即點擊報名!!，享受歡樂節慶！
-            </a>
-        </div>
-    </div>
-
     <section class="hero">
         <div class="container" data-aos="fade-up">
             <h2 class="lead fw-light mb-1">高雄錫安堂</h2>
@@ -575,20 +568,33 @@
     <div class="modal fade weekly-modal" id="weeklyActivitiesModal" tabindex="-1" aria-labelledby="weeklyActivitiesModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 shadow">
-                <div class="modal-header christmas-modal-header border-0">
+                <div class="modal-header camp-modal-header border-0">
                     <div>
-                        <span class="christmas-modal-eyebrow"><i class="bi bi-stars" aria-hidden="true"></i>聖誕特別活動</span>
-                        <p class="christmas-modal-time mb-1">12/20（日）14:00～16:00</p>
-                        <h2 class="modal-title fs-4 fw-bold christmas-modal-title" id="weeklyActivitiesModalLabel">青年教會丨聖誕歡樂聚會</h2>
+                        <span class="camp-modal-eyebrow"><i class="bi bi-snow2" aria-hidden="true"></i>2027寒假營會</span>
+                        <h2 class="modal-title fs-4 fw-bold camp-modal-title" id="weeklyActivitiesModalLabel">寒假營會報名</h2>
                     </div>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="關閉"></button>
                 </div>
                 <div class="modal-body weekly-modal-body text-center">
-                    <p class="text-muted mb-4">歡迎一起享受歡樂節慶，留下難忘的聖誕回憶！</p>
-                    <a href="https://forms.gle/pd79qzQzrhuMbFoN6" class="christmas-register-button" target="_blank" rel="noopener noreferrer">
-                        <i class="bi bi-calendar-heart" aria-hidden="true"></i>
-                        立即報名
-                    </a>
+                    <p class="text-muted mb-4">選一個你超有興趣的營會，一起玩出好成長！</p>
+                    <div class="d-grid gap-3">
+                        <a href="https://forms.gle/Wr6XpxiC4bE4qBaM8" class="camp-register-button" target="_blank" rel="noopener noreferrer">
+                            <span class="camp-button-icon"><i class="bi bi-pencil-square" aria-hidden="true"></i></span>
+                            <span class="camp-button-copy">
+                                <span class="camp-button-title">作業 KO 班｜01/21～01/23</span>
+                                <span class="camp-button-description">寒假第一天，把作業全部 KO！</span>
+                            </span>
+                            <i class="bi bi-arrow-right-circle camp-button-arrow" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSerLS65r78UKK8nW8smCkgTSovH0gswUcskERmedAnid2eqkA/viewform" class="camp-register-button camp-register-button-secondary" target="_blank" rel="noopener noreferrer">
+                            <span class="camp-button-icon"><i class="bi bi-book" aria-hidden="true"></i></span>
+                            <span class="camp-button-copy">
+                                <span class="camp-button-title">新約速讀營｜01/25～01/27</span>
+                                <span class="camp-button-description">跟著聖經來趟奇妙旅程！</span>
+                            </span>
+                            <i class="bi bi-arrow-right-circle camp-button-arrow" aria-hidden="true"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>

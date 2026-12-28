@@ -152,6 +152,48 @@
             margin-top: 24px;
             color: var(--primary-navy);
             font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-link::after {
+            content: "";
+            position: absolute;
+            inset: -45px -40px -45px;
+            z-index: 1;
+        }
+
+        .location-row {
+            align-items: center;
+        }
+
+        .map-link {
+            position: relative;
+            z-index: 3;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 26px;
+            margin-left: 8px;
+            padding: 0 12px;
+            border: 1px solid #198754;
+            border-radius: 999px;
+            background: #fff;
+            color: #198754;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .map-link:hover {
+            background: #198754;
+            color: #fff;
+        }
+
+        .location-value {
+            display: flex;
+            align-items: center;
         }
 
         .quick-contact-section {
@@ -268,33 +310,45 @@
         </header>
 
         <section class="sunday-grid" aria-label="週日聚會選擇">
-            <a class="sunday-card" href="youth-worship.html#sunday-info" data-aos="fade-up">
+            <article class="sunday-card" data-aos="fade-up">
                 <div class="card-icon"><i class="bi bi-music-note-beamed"></i></div>
                 <h2>青年主日</h2>
                 <div class="info-row">
                     <i class="bi bi-calendar3"></i>
                     <div><span>時間</span><strong>每週日 14:00－15:30</strong></div>
                 </div>
-                <div class="info-row">
+                <div class="info-row location-row">
                     <i class="bi bi-geo-alt"></i>
-                    <div><span>地點</span><strong>教會七樓</strong></div>
+                    <div>
+                        <span>地點</span>
+                        <div class="location-value">
+                            <strong>教會七樓</strong>
+                            <a class="map-link" href="https://maps.app.goo.gl/nVMDaMR1PeWoUZRSA" target="_blank" rel="noopener noreferrer">點我導航</a>
+                        </div>
+                    </div>
                 </div>
-                <span class="card-link">查看青年聚會 <i class="bi bi-arrow-right"></i></span>
-            </a>
+                <a class="card-link" href="youth-worship.html">查看青年主日 <i class="bi bi-arrow-right"></i></a>
+            </article>
 
-            <a class="sunday-card kids" href="kids-character.html#sunday-info" data-aos="fade-up" data-aos-delay="100">
+            <article class="sunday-card kids" data-aos="fade-up" data-aos-delay="100">
                 <div class="card-icon"><i class="bi bi-stars"></i></div>
-                <h2>兒童主日</h2>
+                <h2>兒童主日學</h2>
                 <div class="info-row">
                     <i class="bi bi-calendar3"></i>
                     <div><span>時間</span><strong>每週日上午 10:00－11:30</strong></div>
                 </div>
-                <div class="info-row">
+                <div class="info-row location-row">
                     <i class="bi bi-geo-alt"></i>
-                    <div><span>地點</span><strong>教會五樓</strong></div>
+                    <div>
+                        <span>地點</span>
+                        <div class="location-value">
+                            <strong>教會五樓</strong>
+                            <a class="map-link" href="https://maps.app.goo.gl/nVMDaMR1PeWoUZRSA" target="_blank" rel="noopener noreferrer">點我導航</a>
+                        </div>
+                    </div>
                 </div>
-                <span class="card-link">查看兒童主日學 <i class="bi bi-arrow-right"></i></span>
-            </a>
+                <a class="card-link" href="kids-character.html">查看兒童主日學 <i class="bi bi-arrow-right"></i></a>
+            </article>
         </section>
     </main>
 

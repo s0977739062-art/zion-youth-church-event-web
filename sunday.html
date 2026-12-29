@@ -271,12 +271,59 @@
             }
 
             .sunday-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+                margin: 24px auto 40px;
+                padding: 0 10px;
             }
 
             .sunday-card {
                 min-height: 0;
-                padding: 35px 28px;
+                padding: 24px 12px;
+                border-radius: 10px;
+            }
+
+            .sunday-card h2 {
+                font-size: 1.15rem;
+                line-height: 1.35;
+            }
+
+            .card-icon {
+                font-size: 1.8rem;
+                margin-bottom: 12px;
+            }
+
+            .info-row {
+                gap: 6px;
+                margin-top: 14px;
+            }
+
+            .info-row strong {
+                font-size: 0.78rem;
+                line-height: 1.4;
+            }
+
+            .info-row span {
+                font-size: 0.72rem;
+            }
+
+            .location-value {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .map-link {
+                height: 24px;
+                margin-left: 0;
+                padding: 0 8px;
+                font-size: 0.68rem;
+            }
+
+            .card-link {
+                gap: 3px;
+                margin-top: 18px;
+                font-size: 0.78rem;
             }
         }
     </style>
